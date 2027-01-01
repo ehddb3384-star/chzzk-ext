@@ -1,0 +1,5 @@
+[data-nlog-area="ad_blocking_info_layer"],
+[class*="ad_block_title"],
+[class*="adBlock"] {
+  display: none !important;
+}

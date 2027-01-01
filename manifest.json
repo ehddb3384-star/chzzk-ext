@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "치지직 그리드 우회 · 광고 제거",
+  "version": "1.1.1",
+  "description": "치지직 GRID 설치 요구를 우회하고 영상 광고와 안내 팝업을 줄입니다. 비공식 확장입니다.",
+  "host_permissions": [
+    "https://chzzk.naver.com/*",
+    "https://*.chzzk.naver.com/*"
+  ],
+  "action": {
+    "default_title": "치지직 도우미",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chzzk.naver.com/*",
+        "https://*.chzzk.naver.com/*"
+      ],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://chzzk.naver.com/*",
+        "https://*.chzzk.naver.com/*"
+      ],
+      "js": ["page.js"],
+      "css": ["hide.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}
